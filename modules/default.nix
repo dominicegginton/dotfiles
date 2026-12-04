@@ -10,10 +10,6 @@ rec {
     "${modulesPath}/installer/scan/not-detected.nix"
 
     # Shared system foundation, mesh, and namespace modules
-<<<<<<< HEAD
-    # TEMP: disabled
-=======
->>>>>>> 9cbef93d (chore: update)
     # ./core
 
     # Boot modules
