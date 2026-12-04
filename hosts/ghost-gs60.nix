@@ -133,6 +133,9 @@
     # Enable Tailscale Identity Provider (IdP)
     tsidp.enable = true;
 
+    # Enable the Tailscale-backed LDAP directory
+    dit0.enable = true;
+
     # Enable Immich Photos/Video Management Services with CUDA acceleration
     immich = {
       enable = true;

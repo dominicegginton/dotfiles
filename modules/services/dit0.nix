@@ -10,6 +10,11 @@ in
 
 {
   config = lib.mkIf cfg.enable {
+    sops.secrets = lib.mkIf (lib.sopsFileForHost config != null) {
+      "services/dit0/ts-api-key".sopsFile = lib.sopsFileForHost config;
+      "services/dit0/ts-auth-key".sopsFile = lib.sopsFileForHost config;
+    };
+
     # Directory Information Tree & LDAP Services
     services.dit0 = {
       base_dn = "dc=T2YHuJgy2121CNTRL";

@@ -45,7 +45,12 @@ nixpkgsLib.nixosSystem {
       tsnsrv.nixosModules.default
       driftwm.nixosModules.default
       jovian.nixosModules.default
-      dit0.nixosModules.default
+      # Compatibility for dit0's use of lib.writeJSON; remove when fixed upstream.
+      ({ lib, pkgs, ... }@args: import dit0.nixosModules.default (args // {
+        lib = lib // {
+          writeJSON = name: value: pkgs.writeText name (builtins.toJSON value);
+        };
+      }))
       dit0.nixosModules.client
       # velvet.nixosModules.default
       run0-sudo-shim.nixosModules.default
