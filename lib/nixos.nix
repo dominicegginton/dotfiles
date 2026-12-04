@@ -45,6 +45,8 @@ nixpkgsLib.nixosSystem {
       tsnsrv.nixosModules.default
       driftwm.nixosModules.default
       jovian.nixosModules.default
+      dit0.nixosModules.default
+      dit0.nixosModules.client
       # velvet.nixosModules.default
       run0-sudo-shim.nixosModules.default
       ../modules

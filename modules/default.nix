@@ -6,12 +6,14 @@
 
 rec {
   imports = [
-    # Core hardware detection and VM support
+    # Core hardware detection
     "${modulesPath}/installer/scan/not-detected.nix"
-    "${modulesPath}/profiles/qemu-guest.nix"
 
     # Shared system foundation, mesh, and namespace modules
+<<<<<<< HEAD
     # TEMP: disabled
+=======
+>>>>>>> 9cbef93d (chore: update)
     # ./core
 
     # Boot modules
@@ -82,6 +84,7 @@ rec {
     ./services/calmav.nix
     ./services/code-server.nix
     ./services/displaymanager.nix
+    ./services/dit0.nix
     ./services/fail2ban.nix
     ./services/flatpak.nix
     ./services/frigate.nix

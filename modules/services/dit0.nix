@@ -12,7 +12,7 @@ in
   config = lib.mkIf cfg.enable {
     # Directory Information Tree & LDAP Services
     services.dit0 = {
-      base_dn = "dc=T2YHuJgy2121CNTRL,dc=com";
+      base_dn = "dc=T2YHuJgy2121CNTRL";
       ldap_port = 636;
       web_port = 443;
       data_dir = "/var/lib/dit0";

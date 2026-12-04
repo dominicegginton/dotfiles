@@ -89,7 +89,7 @@
   # display.driftwm.enable = true;
 
   users.sssd.enable = false;
-  users.ldap.enable = false;
+  users.ldap.enable = true;
 
   topology.self.hardware.info = "Workstation";
 }

@@ -96,6 +96,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # dit0 — Tailscale-backed LDAP and YubiKey directory server
+    dit0 = {
+      url = "github:dominicegginton/dit0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Seamless git hooks integration
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
@@ -176,6 +182,7 @@
             nix-topology.overlays.default
             nix-topology.overlays.topology
             run0-sudo-shim.overlays.default
+            dit0.overlays.default
             # velvet.overlays.default
             self.outputs.overlays.default
             self.outputs.overlays.withSbom

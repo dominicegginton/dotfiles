@@ -38,6 +38,11 @@ let
       tags = [ "tag:service-idp" ];
     }
     {
+      name = "dit0";
+      tags = [ "tag:dit0" ];
+      waitFor = "10s";
+    }
+    {
       name = "immich";
       tags = [ "tag:service-immich" ];
     }

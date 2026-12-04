@@ -2,6 +2,26 @@
   "grants": [
     {
       "src": ["dominic.egginton@gmail.com"],
+      "dst": ["tag:dit0"],
+      "ip":  ["*"],
+      "app": {
+        "dominicegginton.dev/cap/tsdit0": [
+          {
+            "allow_bind": true,
+            "allow_ui": true,
+            "allow_admin_ui": true,
+            "uidNumber": 100,
+            "gidNumber": 100,
+            "posix_groups": [
+              { "name": "users", "gidNumber": 100 }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "src": ["dominic.egginton@gmail.com"],
       "dst": ["tag:service-idp"],
       "ip":  ["*"],
       "app": {
@@ -20,7 +40,7 @@
 
     {
       "src": ["*"],
-      "dst": ["tag:service-idp"],
+      "dst": ["tag:service-idp", "tag:device-latitude-7390"],
       "ip":  ["*"]
     },
 
@@ -122,6 +142,7 @@
   },
 
   "tagOwners": {
+    "tag:dit0":                 ["autogroup:admin"],
     "tag:device-ghost-gs60":    ["autogroup:admin"],
     "tag:device-latitude-7390": ["autogroup:admin"],
     "tag:device-steamdeck":     ["autogroup:admin"],
@@ -162,7 +183,8 @@
       "target": [
         "tag:service-idp",
         "tag:service-immich",
-        "tag:service-jellyfin"
+        "tag:service-jellyfin",
+        "tag:device-latitude-7390"
       ],
       "attr":   ["funnel"]
     }
@@ -172,6 +194,8 @@
     {
       "src": "dominic.egginton@gmail.com",
       "accept": [
+        "tag:dit0:443",
+        "tag:dit0:636",
         "tag:service-transmission:80",
         "tag:service-frigate:443",
         "tag:service-silverbullet:443",
