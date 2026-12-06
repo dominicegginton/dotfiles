@@ -20,7 +20,8 @@ let
           base_dn
           ts_hostname
           data_dir
-          yubico_api_url;
+          yubico_api_url
+          yubico_client_id;
         ts_api_key_file = config.sops.secrets."services/dit0/ts-api-key".path;
       }
       // lib.optionalAttrs (cfg.ts_auth_key_file != null) {
@@ -68,6 +69,7 @@ in
       ldap_port = 636;
       web_port = 443;
       data_dir = "/var/lib/dit0";
+      yubico_client_id = "122159";
       yubico_api_url = "https://api.yubico.com/wsapi/2.0/verify";
       ts_id = "T2YHuJgy2121CNTRL";
       ts_hostname = "dit0";
