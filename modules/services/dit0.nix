@@ -1,26 +1,57 @@
 { lib
 , config
+, pkgs
 , tailnet
 , ...
 }:
 
 let
   cfg = config.services.dit0;
+  hasSops = lib.sopsFileForHost config != null;
+
+  dit0ConfigJson = pkgs.writeText "dit0-config.json" (
+    builtins.toJSON (
+      {
+        inherit (cfg)
+          ldap_port
+          web_port
+          ts_api_base_url
+          ts_id
+          base_dn
+          ts_hostname
+          data_dir
+          yubico_api_url;
+        ts_api_key_file = config.sops.secrets."services/dit0/ts-api-key".path;
+      }
+      // lib.optionalAttrs (cfg.ts_auth_key_file != null) {
+        ts_auth_key_file = config.sops.secrets."services/dit0/ts-auth-key".path;
+      }
+      // lib.optionalAttrs (cfg.yubico_secret_key_file != null) {
+        yubico_secret_key_file = config.sops.secrets."services/dit0/yubikey-secret-key".path;
+      }
+    )
+  );
 in
 
 {
   config = lib.mkIf cfg.enable {
-    sops.secrets = lib.mkIf (lib.sopsFileForHost config != null) {
+    sops.secrets = lib.mkIf hasSops {
       "services/dit0/ts-api-key" = {
         sopsFile = lib.sopsFileForHost config;
+        owner = "dit0";
+        group = "dit0";
         restartUnits = [ "dit0.service" ];
       };
       "services/dit0/ts-auth-key" = {
         sopsFile = lib.sopsFileForHost config;
+        owner = "dit0";
+        group = "dit0";
         restartUnits = [ "dit0.service" ];
       };
       "services/dit0/yubikey-secret-key" = {
         sopsFile = lib.sopsFileForHost config;
+        owner = "dit0";
+        group = "dit0";
         restartUnits = [ "dit0.service" ];
       };
     };
@@ -28,6 +59,7 @@ in
     systemd.services.dit0 = {
       wants = [ "sops-nix.service" ];
       after = [ "sops-nix.service" ];
+      environment.CONFIG_FILE = lib.mkForce "${dit0ConfigJson}";
     };
 
     # Directory Information Tree & LDAP Services
