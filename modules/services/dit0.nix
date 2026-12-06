@@ -11,8 +11,23 @@ in
 {
   config = lib.mkIf cfg.enable {
     sops.secrets = lib.mkIf (lib.sopsFileForHost config != null) {
-      "services/dit0/ts-api-key".sopsFile = lib.sopsFileForHost config;
-      "services/dit0/ts-auth-key".sopsFile = lib.sopsFileForHost config;
+      "services/dit0/ts-api-key" = {
+        sopsFile = lib.sopsFileForHost config;
+        restartUnits = [ "dit0.service" ];
+      };
+      "services/dit0/ts-auth-key" = {
+        sopsFile = lib.sopsFileForHost config;
+        restartUnits = [ "dit0.service" ];
+      };
+      "services/dit0/yubikey-secret-key" = {
+        sopsFile = lib.sopsFileForHost config;
+        restartUnits = [ "dit0.service" ];
+      };
+    };
+
+    systemd.services.dit0 = {
+      wants = [ "sops-nix.service" ];
+      after = [ "sops-nix.service" ];
     };
 
     # Directory Information Tree & LDAP Services
@@ -27,6 +42,7 @@ in
       ts_api_base_url = "https://api.tailscale.com/api/v2";
       ts_api_key_file = config.sops.secrets."services/dit0/ts-api-key".path;
       ts_auth_key_file = config.sops.secrets."services/dit0/ts-auth-key".path;
+      yubico_secret_key_file = config.sops.secrets."services/dit0/yubikey-secret-key".path;
     };
 
     # Persistent storage for the Dit0 LDAP server
