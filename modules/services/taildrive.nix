@@ -31,7 +31,7 @@ let
         };
         mode = lib.mkOption {
           type = lib.types.str;
-          default = "0755";
+          default = "0777";
           description = "Permissions mode for the shared directory if created automatically.";
         };
       };

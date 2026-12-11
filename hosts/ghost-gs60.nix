@@ -206,7 +206,7 @@
           path = "/mnt/data/taildrive";
           user = "dom";
           group = "users";
-          mode = "0755";
+          mode = "0777";
         };
       };
     };
