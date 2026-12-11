@@ -12,6 +12,7 @@
     backupFileExtension = lib.mkForce "backup"; # Set backup extension for Home Manager
     sharedModules = [
       self.inputs.base16.homeManagerModule # Base16 theming for Home Manager
+      self.inputs.driftwm.homeModules.default
       {
         inherit (config) scheme;
         home = {

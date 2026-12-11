@@ -96,9 +96,6 @@ in
       };
 
       systemd.user.services.driftwm = {
-        environment = {
-          DRIFTWM_CONFIG = "/etc/driftwm/config.toml";
-        };
         serviceConfig = {
           NoNewPrivileges = true;
           ProtectClock = true;
@@ -147,7 +144,6 @@ in
           MOZ_DBUS_REMOTE = "1";
           MOZ_USE_XINPUT2 = "1";
           MOZ_USE_XINPUT2_BY_DEFAULT = "1";
-          DRIFTWM_CONFIG = "/etc/driftwm/config.toml";
         };
         systemPackages =
           pkgs.lib.packageSetToList pkgs.waylandDesktop
@@ -158,152 +154,173 @@ in
           ]);
       };
 
-      environment.etc."driftwm/wallpapers/dot_grid.glsl".text = ''
-        precision highp float;
-
-        varying vec2 v_coords;
-        uniform vec2 size;
-        uniform vec2 u_camera;
-
-        const vec3 BG_COLOR = ${hexToFloat base0D};
-        const vec3 DOT_COLOR = ${hexToFloat "#ffffff"};
-
-        const float DOT_SPACING = 80.0; // canvas pixels between dots
-        const float OUTER_RADIUS = 2.5; // outer dot radius in canvas pixels
-        const float INNER_RADIUS = 1.5; // inner dot radius in canvas pixels
-
-        void main() {
-            vec2 screen_pixel = v_coords * size;
-            vec2 canvas_pos = screen_pixel + mod(u_camera, DOT_SPACING);
-
-            vec2 grid = mod(canvas_pos, DOT_SPACING);
-            vec2 dist = min(grid, DOT_SPACING - grid);
-            float d = length(dist);
-
-            float outer_dot = 1.0 - smoothstep(OUTER_RADIUS - 0.5, OUTER_RADIUS + 0.5, d);
-            float inner_dot = 1.0 - smoothstep(INNER_RADIUS - 0.5, INNER_RADIUS + 0.5, d);
-            float dot_alpha = outer_dot - inner_dot;
-
-            gl_FragColor = vec4(mix(BG_COLOR, DOT_COLOR, dot_alpha), 1.0);
-        }
-      '';
-
-      environment.etc."driftwm/config.toml".source =
-        (pkgs.formats.toml { }).generate "driftwm-config.toml"
-          {
-            mod_key = "super";
-
-            focus_follows_mouse = true;
-            window_placement = "auto";
-
-            autostart = [
-              (lib.getExe pkgs.xwayland-satellite)
-              "${pkgs.wl-clipboard}/bin/wl-paste --watch ${lib.getExe pkgs.cliphist} store"
-              "${pkgs.blueman}/bin/blueman-applet"
-              (lib.getExe pkgs.my-shell)
-            ];
-
-            env = {
-              QT_QPA_PLATFORMTHEME = "qt6ct";
+      # Home Manager driftwm configuration
+      home-manager.sharedModules = [
+        {
+          options.wayland.windowManager.driftwm.systemd = {
+            variables = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "Systemd environment variables to export for DriftWM.";
             };
-
-            zoom = {
-              reset_on_new_window = false;
+            extraCommands = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "Extra commands to execute for systemd session integration.";
             };
-
-            cursor = {
-              theme = "elementary";
-            };
-
-            decorations = {
-              bg_color = base00;
-              fg_color = base05;
-              corner_radius = 10;
-              border_width = 0;
-              border_color = base01;
-              border_color_focused = base0D;
-              shadow = true;
-            };
-
-            background = {
-              type = "shader";
-              path = "/etc/driftwm/wallpapers/dot_grid.glsl";
-              cache_shader = true;
-            };
-
-            xwayland = {
-              enabled = true;
-              path = lib.getExe pkgs.xwayland-satellite;
-            };
-
-            output = {
-              outline = {
-                color = base00;
-              };
-            };
-
-            mouse = {
-              decoration_resize_snapped = true;
-              decoration_fit_snapped = true;
-            };
-
-            snap = {
-              gap = 10;
-              distance = 20;
-              corners = true;
-              centers = true;
-            };
-
-            keybindings = {
-              "mod+return" = "exec ${lib.getExe pkgs.blackbox-terminal}";
-              "mod+space" = "exec ${lib.getExe pkgs.sherlock-launcher} --config-dir /etc/sherlock-launcher/";
-              "XF86LaunchA" = "home-toggle";
-              "mod+l" = "spawn ${lib.getExe scripts.screen-lock}";
-              "mod+n" = "spawn swaync-client -t";
-              "XF86AudioRaiseVolume" = "spawn swayosd-client --output-volume raise";
-              "XF86AudioLowerVolume" = "spawn swayosd-client --output-volume lower";
-              "XF86AudioMute" = "spawn swayosd-client --output-volume mute-toggle";
-              "XF86MonBrightnessUp" = "spawn swayosd-client --brightness raise";
-              "XF86MonBrightnessDown" = "spawn swayosd-client --brightness lower";
-              "mod+m" = "fit-window-snapped";
-              "mod+shift+m" = "fit-window";
-              "mod+shift+3" = "spawn ${lib.getExe scripts.screenshot-output}";
-              "mod+shift+4" = "spawn ${lib.getExe scripts.screenshot-region}";
-              "mod+1" = "go-to 0 1500";
-              "mod+shift+escape" = "quit";
-              "mod+shift+q" = "close-window";
-            };
-
-            gestures = {
-              "on-window" = {
-                "alt+3-finger-swipe" = "resize-window-snapped";
-                "alt+shift+3-finger-swipe" = "resize-window";
-              };
-            };
-
-            window_rules = [
-              {
-                app_id = "waybar";
-                position = [
-                  (-269)
-                  19
-                ];
-                widget = true;
-                border_width = 2;
-                corner_radius = 10;
-              }
-              {
-                app_id = "waybar";
-                position = [
-                  132
-                  (-247)
-                ];
-                widget = true;
-                border_width = 2;
-                corner_radius = 10;
-              }
-            ];
           };
+
+          config = {
+            wayland.windowManager.driftwm = {
+              enable = true;
+              settings = {
+                mod_key = "super";
+
+                focus_follows_mouse = true;
+                window_placement = "auto";
+
+                autostart = [
+                  (lib.getExe pkgs.xwayland-satellite)
+                  "${pkgs.wl-clipboard}/bin/wl-paste --watch ${lib.getExe pkgs.cliphist} store"
+                  "${pkgs.blueman}/bin/blueman-applet"
+                  (lib.getExe pkgs.my-shell)
+                ];
+
+                env = {
+                  QT_QPA_PLATFORMTHEME = "qt6ct";
+                };
+
+                zoom = {
+                  reset_on_new_window = false;
+                };
+
+                cursor = {
+                  theme = "elementary";
+                };
+
+                decorations = {
+                  bg_color = base00;
+                  fg_color = base05;
+                  corner_radius = 10;
+                  border_width = 0;
+                  border_color = base01;
+                  border_color_focused = base0D;
+                  shadow = true;
+                };
+
+                background = {
+                  type = "shader";
+                  path = "~/.config/driftwm/wallpapers/dot_grid.glsl";
+                  cache_shader = true;
+                };
+
+                xwayland = {
+                  enabled = true;
+                  path = lib.getExe pkgs.xwayland-satellite;
+                };
+
+                output = {
+                  outline = {
+                    color = base00;
+                  };
+                };
+
+                mouse = {
+                  decoration_resize_snapped = true;
+                  decoration_fit_snapped = true;
+                };
+
+                snap = {
+                  gap = 10;
+                  distance = 20;
+                  corners = true;
+                  centers = true;
+                };
+
+                keybindings = {
+                  "mod+return" = "exec ${lib.getExe pkgs.blackbox-terminal}";
+                  "mod+space" = "exec ${lib.getExe pkgs.sherlock-launcher} --config-dir /etc/sherlock-launcher/";
+                  "XF86LaunchA" = "home-toggle";
+                  "mod+l" = "spawn ${lib.getExe scripts.screen-lock}";
+                  "mod+n" = "spawn swaync-client -t";
+                  "XF86AudioRaiseVolume" = "spawn swayosd-client --output-volume raise";
+                  "XF86AudioLowerVolume" = "spawn swayosd-client --output-volume lower";
+                  "XF86AudioMute" = "spawn swayosd-client --output-volume mute-toggle";
+                  "XF86MonBrightnessUp" = "spawn swayosd-client --brightness raise";
+                  "XF86MonBrightnessDown" = "spawn swayosd-client --brightness lower";
+                  "mod+m" = "fit-window-snapped";
+                  "mod+shift+m" = "fit-window";
+                  "mod+shift+3" = "spawn ${lib.getExe scripts.screenshot-output}";
+                  "mod+shift+4" = "spawn ${lib.getExe scripts.screenshot-region}";
+                  "mod+1" = "go-to 0 1500";
+                  "mod+shift+escape" = "quit";
+                  "mod+shift+q" = "close-window";
+                };
+
+                gestures = {
+                  "on-window" = {
+                    "alt+3-finger-swipe" = "resize-window-snapped";
+                    "alt+shift+3-finger-swipe" = "resize-window";
+                  };
+                };
+
+                window_rules = [
+                  {
+                    app_id = "waybar";
+                    position = [
+                      (-269)
+                      19
+                    ];
+                    widget = true;
+                    border_width = 2;
+                    corner_radius = 10;
+                  }
+                  {
+                    app_id = "waybar";
+                    position = [
+                      132
+                      (-247)
+                    ];
+                    widget = true;
+                    border_width = 2;
+                    corner_radius = 10;
+                  }
+                ];
+              };
+            };
+
+            xdg.configFile."driftwm/wallpapers/dot_grid.glsl".text = ''
+              precision highp float;
+
+              varying vec2 v_coords;
+              uniform vec2 size;
+              uniform vec2 u_camera;
+
+              const vec3 BG_COLOR = ${hexToFloat base0D};
+              const vec3 DOT_COLOR = ${hexToFloat "#ffffff"};
+
+              const float DOT_SPACING = 80.0; // canvas pixels between dots
+              const float OUTER_RADIUS = 2.5; // outer dot radius in canvas pixels
+              const float INNER_RADIUS = 1.5; // inner dot radius in canvas pixels
+
+              void main() {
+                  vec2 screen_pixel = v_coords * size;
+                  vec2 canvas_pos = screen_pixel + mod(u_camera, DOT_SPACING);
+
+                  vec2 grid = mod(canvas_pos, DOT_SPACING);
+                  vec2 dist = min(grid, DOT_SPACING - grid);
+                  float d = length(dist);
+
+                  float outer_dot = 1.0 - smoothstep(OUTER_RADIUS - 0.5, OUTER_RADIUS + 0.5, d);
+                  float inner_dot = 1.0 - smoothstep(INNER_RADIUS - 0.5, INNER_RADIUS + 0.5, d);
+                  float dot_alpha = outer_dot - inner_dot;
+
+                  gl_FragColor = vec4(mix(BG_COLOR, DOT_COLOR, dot_alpha), 1.0);
+              }
+            '';
+          };
+        }
+      ];
     }
   );
 }

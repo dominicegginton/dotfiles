@@ -102,6 +102,7 @@ rec {
     ./services/silverbullet.nix
     ./services/ssh.nix
     ./services/tailscale.nix
+    ./services/taildrive.nix
     ./services/onlyoffice-documentserver.nix
     ./services/oauth2-proxy.nix
     ./services/timesyncd.nix

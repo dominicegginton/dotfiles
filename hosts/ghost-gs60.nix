@@ -198,6 +198,19 @@
     # Enable Home Assistant Service
     home-assistant.enable = true;
 
+    # Enable Taildrive File Sharing (Self-hosted Google Drive replacement)
+    taildrive = {
+      enable = true;
+      shares = {
+        "drive" = {
+          path = "/mnt/data/taildrive";
+          user = "dom";
+          group = "users";
+          mode = "0755";
+        };
+      };
+    };
+
     # Enable SilverBullet Notes Services
     silverbullet.enable = true;
 
