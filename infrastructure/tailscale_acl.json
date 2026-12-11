@@ -197,7 +197,12 @@
       "attr":   ["drive:share", "drive:access"]
     },
     {
-      "target": ["*"],
+      "target": [
+        "autogroup:member",
+        "autogroup:tagged",
+        "dominic.egginton@gmail.com",
+        "tag:device-latitude-7390"
+      ],
       "attr":   ["drive:access"]
     },
     {
