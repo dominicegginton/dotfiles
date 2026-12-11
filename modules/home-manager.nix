@@ -14,6 +14,22 @@
       self.inputs.base16.homeManagerModule # Base16 theming for Home Manager
       self.inputs.driftwm.homeModules.default
       {
+        options.wayland.windowManager.driftwm = {
+          systemd = {
+            variables = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "Systemd environment variables to export for DriftWM.";
+            };
+            extraCommands = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = "Extra commands to execute for systemd session integration.";
+            };
+          };
+        };
+      }
+      {
         inherit (config) scheme;
         home = {
           stateVersion = lib.mkForce "25.11"; # Pin Home Manager state version
