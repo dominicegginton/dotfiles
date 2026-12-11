@@ -1,11 +1,7 @@
 {
   "grants": [
     {
-      "src": [
-        "autogroup:member",
-        "dominic.egginton@gmail.com",
-        "tag:device-latitude-7390"
-      ],
+      "src": ["*"],
       "dst": ["tag:device-ghost-gs60"],
       "app": {
         "tailscale.com/cap/drive": [
@@ -201,11 +197,7 @@
       "attr":   ["drive:share", "drive:access"]
     },
     {
-      "target": [
-        "autogroup:member",
-        "dominic.egginton@gmail.com",
-        "tag:device-latitude-7390"
-      ],
+      "target": ["*"],
       "attr":   ["drive:access"]
     },
     {

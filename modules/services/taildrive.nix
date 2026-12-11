@@ -89,9 +89,9 @@ in
             (share: ''
               PATH_DIR="${share.path}"
               mkdir -p "$PATH_DIR"
-              ${lib.optionalString (share.user != null) ''chown ${share.user}${lib.optionalString (share.group != null) ":${share.group}"} "$PATH_DIR"''}
-              ${lib.optionalString (share.group != null && share.user == null) ''chgrp ${share.group} "$PATH_DIR"''}
-              chmod ${share.mode} "$PATH_DIR"
+              ${lib.optionalString (share.user != null) ''chown -R ${share.user}${lib.optionalString (share.group != null) ":${share.group}"} "$PATH_DIR"''}
+              ${lib.optionalString (share.group != null && share.user == null) ''chgrp -R ${share.group} "$PATH_DIR"''}
+              chmod -R ${share.mode} "$PATH_DIR"
               echo "Sharing Taildrive '${share.name}' at '$PATH_DIR'..."
               ${tailscale} drive share "${share.name}" "$PATH_DIR"
             '')
