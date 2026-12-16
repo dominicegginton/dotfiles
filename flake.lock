@@ -66,11 +66,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796329614,
-        "narHash": "sha256-+KODoaBK9Lx6GJ8MsvQdgYnE0Cht5ImXkmTlMCRSl5w=",
+        "lastModified": 1796373546,
+        "narHash": "sha256-ssHMaGaKvDWWjXTkbKtQp9PpuUq6mZqm0ChxGGDp7lE=",
         "owner": "dominicegginton",
         "repo": "dit0",
-        "rev": "602363e99de67c7e2411962ed007c5ca00a1dbbf",
+        "rev": "f3e4f4f6e98e7182d105c81dbe308332e6d54c01",
         "type": "github"
       },
       "original": {

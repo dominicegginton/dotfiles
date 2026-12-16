@@ -270,15 +270,15 @@
           devShell-default = self.outputs.devShells.${system}.default;
         }
         // lib.optionalAttrs (system == "x86_64-linux") {
-          ghost-gs60 = self.outputs.nixosConfigurations.ghost-gs60.config.system.build.toplevel;
-          latitude-7390 = self.outputs.nixosConfigurations.latitude-7390.config.system.build.toplevel;
-          steamdeck = self.outputs.nixosConfigurations.steamdeck.config.system.build.toplevel;
-          steammachine = self.outputs.nixosConfigurations.steammachine.config.system.build.toplevel;
+          ghost-gs60 = pkgs.writeText "validate-ghost-gs60" self.outputs.nixosConfigurations.ghost-gs60.config.system.build.toplevel.drvPath;
+          latitude-7390 = pkgs.writeText "validate-latitude-7390" self.outputs.nixosConfigurations.latitude-7390.config.system.build.toplevel.drvPath;
+          steamdeck = pkgs.writeText "validate-steamdeck" self.outputs.nixosConfigurations.steamdeck.config.system.build.toplevel.drvPath;
+          steammachine = pkgs.writeText "validate-steammachine" self.outputs.nixosConfigurations.steammachine.config.system.build.toplevel.drvPath;
           MCCLT5CG53030HM-wsl =
-            self.outputs.nixosConfigurations."MCCLT5CG53030HM-wsl".config.system.build.toplevel;
+            pkgs.writeText "validate-MCCLT5CG53030HM-wsl" self.outputs.nixosConfigurations."MCCLT5CG53030HM-wsl".config.system.build.toplevel.drvPath;
           infector-iso = self.outputs.packages.${system}.infector-iso;
-          infector-netboot = self.outputs.packages.${system}.infector-netboot;
-          infector-kexec = self.outputs.packages.${system}.infector-kexec;
+          infector-netboot = pkgs.writeText "validate-infector-netboot" self.outputs.packages.${system}.infector-netboot.drvPath;
+          infector-kexec = pkgs.writeText "validate-infector-kexec" self.outputs.packages.${system}.infector-kexec.drvPath;
         }
       );
 

@@ -1,6 +1,19 @@
 {
   "grants": [
     {
+      "src": ["*"],
+      "dst": ["tag:device-ghost-gs60"],
+      "app": {
+        "tailscale.com/cap/drive": [
+          {
+            "shares": ["*"],
+            "access": "rw"
+          }
+        ]
+      }
+    },
+
+    {
       "src": ["dominic.egginton@gmail.com"],
       "dst": ["tag:dit0"],
       "ip":  ["*"],
@@ -179,6 +192,19 @@
   "autoApprovers": {"exitNode": []},
 
   "nodeAttrs": [
+    {
+      "target": ["tag:device-ghost-gs60"],
+      "attr":   ["drive:share", "drive:access"]
+    },
+    {
+      "target": [
+        "autogroup:member",
+        "autogroup:tagged",
+        "dominic.egginton@gmail.com",
+        "tag:device-latitude-7390"
+      ],
+      "attr":   ["drive:access"]
+    },
     {
       "target": [
         "tag:service-idp",
