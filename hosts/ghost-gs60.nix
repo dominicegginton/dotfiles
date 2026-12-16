@@ -133,6 +133,9 @@
     # Enable Tailscale Identity Provider (IdP)
     tsidp.enable = true;
 
+    # Enable the Tailscale-backed LDAP directory
+    dit0.enable = true;
+
     # Enable Immich Photos/Video Management Services with CUDA acceleration
     immich = {
       enable = true;
@@ -194,6 +197,19 @@
 
     # Enable Home Assistant Service
     home-assistant.enable = true;
+
+    # Enable Taildrive File Sharing (Self-hosted Google Drive replacement)
+    taildrive = {
+      enable = true;
+      shares = {
+        "drive" = {
+          path = "/mnt/data/taildrive";
+          user = "dom";
+          group = "users";
+          mode = "0777";
+        };
+      };
+    };
 
     # Enable SilverBullet Notes Services
     silverbullet.enable = true;

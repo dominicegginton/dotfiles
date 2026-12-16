@@ -10,10 +10,6 @@ rec {
     "${modulesPath}/installer/scan/not-detected.nix"
 
     # Shared system foundation, mesh, and namespace modules
-<<<<<<< HEAD
-    # TEMP: disabled
-=======
->>>>>>> 9cbef93d (chore: update)
     # ./core
 
     # Boot modules
@@ -106,6 +102,7 @@ rec {
     ./services/silverbullet.nix
     ./services/ssh.nix
     ./services/tailscale.nix
+    ./services/taildrive.nix
     ./services/onlyoffice-documentserver.nix
     ./services/oauth2-proxy.nix
     ./services/timesyncd.nix
