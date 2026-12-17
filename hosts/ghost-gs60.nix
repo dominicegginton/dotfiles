@@ -136,6 +136,9 @@
     # Enable the Tailscale-backed LDAP directory
     dit0.enable = true;
 
+    # Enable Rex terminal multiplexer server
+    rex.enable = true;
+
     # Enable Immich Photos/Video Management Services with CUDA acceleration
     immich = {
       enable = true;

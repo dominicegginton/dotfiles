@@ -102,6 +102,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Rex — terminal server and CLI multiplexer
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Seamless git hooks integration
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
