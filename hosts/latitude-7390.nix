@@ -82,6 +82,7 @@
     thermald.enable = true; # Intel thermal management daemon
     # displayManager.velvet.enable = true;
     nix-builder.client.enable = true; # Enable Nix Distributed Build client (Machine Mesh)
+    rex.enable = true; # Enable Rex terminal multiplexer server
   };
 
   # Graphical desktop environments
