@@ -30,6 +30,78 @@
             - "~/dev"
             - "~/playgrounds"
         '';
+        ".config/rex/init.lua".text = ''
+          -- tmux-inspired navigation and TWM-style project launcher
+          rex.bind("ctrl+a>h", "focus left")
+          rex.bind("ctrl+a>j", "focus down")
+          rex.bind("ctrl+a>k", "focus up")
+          rex.bind("ctrl+a>l", "focus right")
+
+          rex.bind("ctrl+a>H", "resize left")
+          rex.bind("ctrl+a>J", "resize down")
+          rex.bind("ctrl+a>K", "resize up")
+          rex.bind("ctrl+a>L", "resize right")
+
+          rex.bind("ctrl+a>v", "split right")
+          rex.bind("ctrl+a>s", "split below")
+
+          rex.bind("ctrl+a>z", "zoom")
+          rex.bind("ctrl+a>x", "block close")
+
+          rex.bind("ctrl+a>n", "window next")
+          rex.bind("ctrl+a>p", "window previous")
+          rex.bind("ctrl+a>c", "window new")
+
+          rex.action({
+            name = "open_project",
+            title = "Open Project",
+            run = function(ctx, args)
+              local home = "${config.home.homeDirectory}"
+              local items = {
+                { id = home .. "/.dotfiles", title = "dotfiles", subtitle = "~/.dotfiles", icon = "folder" },
+              }
+              local seen = { [home .. "/.dotfiles"] = true }
+
+              for _, root in ipairs({ home .. "/dev", home .. "/playgrounds" }) do
+                local result = rex.exec({ "find", root, "-mindepth", "2", "-maxdepth", "5", "-name", ".git", "-print" })
+                if result and result.ok then
+                  for gitdir in result.stdout:gmatch("[^\n]+") do
+                    local dir = gitdir:gsub("/%.git$", "")
+                    if not seen[dir] then
+                      seen[dir] = true
+                      local title = dir:match("([^/]+)$") or dir
+                      local subtitle = dir:gsub("^" .. home, "~")
+                      table.insert(items, {
+                        id = dir,
+                        title = title,
+                        subtitle = subtitle,
+                        icon = "branch",
+                      })
+                    end
+                  end
+                end
+              end
+
+              local dir = rex.ui.pick({
+                title = "Open project",
+                placeholder = "Filter projects",
+                items = items,
+              })
+
+              if dir ~= nil then
+                rex.session.new_window({
+                  layout = rex.layout.block({
+                    flavor = "com.superlogical.terminal.shell",
+                    options = { cwd = dir },
+                  }),
+                })
+              end
+            end,
+          })
+
+          rex.bind("ctrl+a>f", "open_project")
+          rex.bind("ctrl+a>e", "open_project")
+        '';
         ".local/bin/tmux-git-status" = {
           executable = true;
           text = ''
