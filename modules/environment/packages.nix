@@ -13,6 +13,7 @@ in
   environment.systemPackages =
     with pkgs;
     [
+      bubblewrap
       clamav
       curl
       git
@@ -25,6 +26,7 @@ in
       openssh
       openssl
       pinentry-curses
+      socat
       vulnix
       vlock
       wget

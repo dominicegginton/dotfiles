@@ -80,7 +80,6 @@
   # Services configuration
   services = {
     thermald.enable = true; # Intel thermal management daemon
-    # displayManager.velvet.enable = true;
     nix-builder.client.enable = true; # Enable Nix Distributed Build client (Machine Mesh)
     rex.enable = true; # Enable Rex terminal multiplexer server
   };
@@ -88,9 +87,6 @@
   # Graphical desktop environments
   display.gnome.enable = true;
   display.driftwm.enable = true;
-
-  users.sssd.enable = false;
-  users.ldap.enable = true;
 
   topology.self.hardware.info = "Workstation";
 }

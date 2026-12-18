@@ -6,12 +6,20 @@
 , ...
 }:
 
+let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  isWsl = osConfig ? wsl && osConfig.wsl.enable;
+in
+
 {
   config = {
     # Home directory file symlinks and user environment settings
     home = {
       file = {
-        ".face".source = ./face.jpg;
+        ".face".source = builtins.fetchurl {
+          url = "https://github.com/dominicegginton.png?size=512";
+          sha256 = "928935a76075e02de6c078c36267c31c07f23992091eeaf02ad6e683ce8fc2a8";
+        };
         ".config".source = ./sources/.config;
         ".config".recursive = true;
         ".arup.gitconfig".source = ./sources/.arup.gitconfig;
@@ -20,7 +28,7 @@
         ".gitignore".source = ./sources/.gitignore;
         ".ideavimrc".source = ./sources/.ideavimrc;
         ".local/share/code-server/User/settings.json" =
-          lib.mkIf (osConfig ? services && osConfig.services.code-server.enable) {
+          lib.mkIf (osConfig ? services.code-server && osConfig.services.code-server.enable) {
             text = builtins.toJSON config.programs.vscode.profiles.default.userSettings;
           };
         # Custom tool configuration for TWM
@@ -143,13 +151,14 @@
       sessionVariables = {
         EDITOR = "nvim";
         VISUAL = "nvim";
+      } // lib.optionalAttrs (!isDarwin) {
         SYSTEMD_EDITOR = "nvim";
         SSH_AUTH_SOCK = lib.mkDefault "/home/dom/.bitwarden-ssh-socket/ssh_auth_sock";
       };
 
       # Load JIRA API token from a local secrets file on WSL (within user home)
       # Create the file manually with: `echo "token" > ~/.secrets/jira-api-token`
-      sessionVariablesExtra = lib.mkIf (osConfig ? wsl && osConfig.wsl.enable) ''
+      sessionVariablesExtra = lib.mkIf isWsl ''
         if [ -f "$HOME/.secrets/jira-api-token" ]; then
           export JIRA_API_TOKEN=$(cat "$HOME/.secrets/jira-api-token")
         fi
@@ -160,16 +169,20 @@
         [
           bat
           eza
-          gpg-import-bucket
-          twm
-          twx
           gh-markdown-preview
           github-copilot-cli
           gh-stack
         ]
+        ++ lib.optionals (!isDarwin) [
+          gpg-import-bucket
+          twm
+          twx
+        ]
         ++ (
-          if (osConfig ? wsl && osConfig.wsl.enable) then
+          if isWsl then
             [ jira-cli-go ]
+          else if isDarwin then
+            [ ]
           else
             [
               youtube-tv
@@ -252,11 +265,6 @@
           bind % split-window -h -c "#{pane_current_path}"
           bind '"' split-window -v -c "#{pane_current_path}"
 
-          # Custom script bindings
-          bind-key -r f run-shell "tmux neww twm"
-          bind-key -r F run-shell "tmux neww twm -g"
-          bind-key -r e run-shell "tmux neww twm -n shell -p $HOME"
-
           # Copy mode keybindings
           bind-key -T copy-mode-vi v send-keys -X begin-selection
           bind-key -T copy-mode-vi V send-keys -X select-line
@@ -267,6 +275,10 @@
           bind-key -T copy-mode-vi 'C-k' select-pane -U
           bind-key -T copy-mode-vi 'C-l' select-pane -R
           bind-key -T copy-mode-vi 'C-\' select-pane -l
+        '' + lib.optionalString (!isDarwin) ''
+          bind-key -r f run-shell "tmux neww twm"
+          bind-key -r F run-shell "tmux neww twm -g"
+          bind-key -r e run-shell "tmux neww twm -n shell -p $HOME"
         '';
       };
 
@@ -288,8 +300,8 @@
 
       vscode = lib.mkIf
         (
-          (osConfig ? programs && osConfig.programs.vscode.enable)
-          || (osConfig ? services && osConfig.services.code-server.enable)
+          (osConfig ? programs.vscode && osConfig.programs.vscode.enable)
+          || (osConfig ? services.code-server && osConfig.services.code-server.enable)
         )
         {
           enable = true;

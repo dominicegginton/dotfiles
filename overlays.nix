@@ -89,7 +89,7 @@ rec {
 
       # Merge custom library with nixpkgs lib
       # This allows you to extend or override lib functions globally
-      lib = prev.lib.recursiveUpdate prev.lib (builtins.removeAttrs self.outputs.lib [ "nixosSystem" ]);
+      lib = prev.lib.recursiveUpdate prev.lib (builtins.removeAttrs self.outputs.lib [ "nixosSystem" "darwinSystem" ]);
 
     };
 

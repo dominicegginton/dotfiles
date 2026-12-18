@@ -59,27 +59,6 @@
         "type": "github"
       }
     },
-    "dit0": {
-      "inputs": {
-        "git-hooks": "git-hooks",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796373546,
-        "narHash": "sha256-ssHMaGaKvDWWjXTkbKtQp9PpuUq6mZqm0ChxGGDp7lE=",
-        "owner": "dominicegginton",
-        "repo": "dit0",
-        "rev": "f3e4f4f6e98e7182d105c81dbe308332e6d54c01",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dominicegginton",
-        "repo": "dit0",
-        "type": "github"
-      }
-    },
     "driftwm": {
       "inputs": {
         "nixpkgs": [
@@ -117,22 +96,6 @@
       }
     },
     "flake-compat_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "NixOS",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_3": {
       "flake": false,
       "locked": {
         "lastModified": 1767039857,
@@ -224,28 +187,6 @@
     "git-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
-        "nixpkgs": [
-          "dit0",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795742716,
-        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "type": "github"
-      }
-    },
-    "git-hooks_2": {
-      "inputs": {
-        "flake-compat": "flake-compat_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -363,23 +304,23 @@
         "type": "github"
       }
     },
-    "niri": {
+    "nix-darwin": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796793817,
-        "narHash": "sha256-2uvZTp5pwgpG3MCqQQl69zBYPCsHLIHUr9d50CXeThU=",
-        "owner": "niri-wm",
-        "repo": "niri",
-        "rev": "7aa0d0ea570a4d71cc709586a0a709ea9ca97a3a",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
-        "owner": "niri-wm",
-        "repo": "niri",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
         "type": "github"
       }
     },
@@ -541,7 +482,7 @@
     },
     "nixos-wsl": {
       "inputs": {
-        "flake-compat": "flake-compat_3",
+        "flake-compat": "flake-compat_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -642,13 +583,12 @@
         "amber": "amber",
         "base16": "base16",
         "disko": "disko",
-        "dit0": "dit0",
         "driftwm": "driftwm",
-        "git-hooks": "git-hooks_2",
+        "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "jovian": "jovian",
-        "niri": "niri",
+        "nix-darwin": "nix-darwin",
         "nix-github-actions": "nix-github-actions_2",
         "nix-topology": "nix-topology",
         "nixos-hardware": "nixos-hardware",

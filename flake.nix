@@ -4,6 +4,12 @@
     # Core NixOS and Nixpkgs source
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # Declarative macOS system configuration
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Collection of NixOS modules for common hardware devices
     nixos-hardware.url = "github:nixos/nixos-hardware";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
@@ -78,12 +84,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Niri flake for latest features and modules
-    niri = {
-      url = "github:niri-wm/niri";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # DriftWM — a trackpad-first infinite canvas Wayland compositor
     driftwm = {
       url = "github:malbiruk/driftwm";
@@ -93,12 +93,6 @@
     # Jovian-NixOS for Steam Deck and handheld gaming hardware support
     jovian = {
       url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # dit0 — Tailscale-backed LDAP and YubiKey directory server
-    dit0 = {
-      url = "github:dominicegginton/dit0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -113,12 +107,6 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Velvet — a TV-first Wayland compositor and OS shell
-    # velvet = {
-    #   url = "git+https://github.com/dominicegginton/velvet.git";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
   };
 
   nixConfig = {
@@ -188,8 +176,6 @@
             nix-topology.overlays.default
             nix-topology.overlays.topology
             run0-sudo-shim.overlays.default
-            dit0.overlays.default
-            # velvet.overlays.default
             self.outputs.overlays.default
             self.outputs.overlays.withSbom
           ];
@@ -220,6 +206,9 @@
           };
         };
       };
+
+      # macOS host configurations
+      darwinConfigurations.macos = self.outputs.lib.darwinSystem { hostname = "macos"; };
 
       # Custom package overlays
       overlays = import ./overlays.nix { inherit self; };

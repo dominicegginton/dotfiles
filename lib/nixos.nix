@@ -16,7 +16,7 @@
 let
   nixpkgsLib = self.inputs.nixpkgs.lib;
   lib = nixpkgsLib.extend (
-    _: prev: prev // (builtins.removeAttrs self.outputs.lib [ "nixosSystem" ])
+    _: prev: prev // (builtins.removeAttrs self.outputs.lib [ "nixosSystem" "darwinSystem" ])
   );
 in
 nixpkgsLib.nixosSystem {
@@ -45,14 +45,6 @@ nixpkgsLib.nixosSystem {
       tsnsrv.nixosModules.default
       driftwm.nixosModules.default
       jovian.nixosModules.default
-      # Compatibility for dit0's use of lib.writeJSON; remove when fixed upstream.
-      ({ lib, pkgs, ... }@args: import dit0.nixosModules.default (args // {
-        lib = lib // {
-          writeJSON = name: value: pkgs.writeText name (builtins.toJSON value);
-        };
-      }))
-      dit0.nixosModules.client
-      # velvet.nixosModules.default
       run0-sudo-shim.nixosModules.default
       ../modules
       ../hosts/${hostname}.nix

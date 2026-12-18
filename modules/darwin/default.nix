@@ -1,0 +1,30 @@
+{ lib, self, tailnet, ... }:
+
+{
+  nixpkgs = {
+    overlays = [ self.outputs.overlays.default ];
+    config.allowUnfreePredicate = pkg:
+      builtins.elem (lib.getName pkg) (lib.concatLists (lib.attrValues (import ../../lib/unfree-packages.nix)));
+  };
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  programs.zsh.enable = true;
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit tailnet; };
+    users.dom = {
+      imports = [ ../../home/dom/default.nix ];
+      home = {
+        username = "dom";
+        homeDirectory = "/Users/dom";
+        stateVersion = "26.11";
+      };
+    };
+  };
+}

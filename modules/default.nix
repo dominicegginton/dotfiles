@@ -28,9 +28,7 @@ rec {
     ./home-manager.nix
 
     # Console and display environments
-    ./console.nix
     ./display/gnome.nix
-    ./display/niri.nix
     ./display/driftwm.nix
 
     # Environment modules
@@ -80,7 +78,6 @@ rec {
     ./services/calmav.nix
     ./services/code-server.nix
     ./services/displaymanager.nix
-    ./services/dit0.nix
     ./services/fail2ban.nix
     ./services/flatpak.nix
     ./services/frigate.nix
@@ -113,8 +110,6 @@ rec {
 
     # User
     ./users/dom.nix
-    ./users/ldap.nix
-    ./users/sssd.nix
     ./users/root.nix
 
     # Virtualisation

@@ -53,6 +53,10 @@ rec {
   # Used in flake.nix for all host definitions
   nixosSystem = import ./lib/nixos.nix { inherit self tailnet; };
 
+  # Helper to define a macOS system with standard defaults
+  # Used in flake.nix for all Darwin host definitions
+  darwinSystem = import ./lib/darwin.nix { inherit self tailnet; };
+
   # Helper to resolve host-specific or shared sops secret file path for a NixOS config
   sopsFileForHost =
     config:
