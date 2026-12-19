@@ -357,6 +357,8 @@ in
         cat = "bat";
         ls = "eza";
       };
+      zsh.enable = isDarwin;
+      hstr.enableZshIntegration = isDarwin;
 
       ssh = {
         enable = true;

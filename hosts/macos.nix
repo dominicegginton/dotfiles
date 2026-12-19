@@ -4,9 +4,9 @@
   nixpkgs.hostPlatform = platform;
 
   system = {
-    primaryUser = "dom";
+    primaryUser = "dominicegginton";
     stateVersion = 6;
   };
 
-  users.users.dom.home = "/Users/dom";
+  users.users.dominicegginton.home = "/Users/dominicegginton";
 }

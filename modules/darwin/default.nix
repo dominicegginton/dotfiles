@@ -18,11 +18,11 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit tailnet; };
-    users.dom = {
+    users.dominicegginton = {
       imports = [ ../../home/dom/default.nix ];
       home = {
-        username = "dom";
-        homeDirectory = "/Users/dom";
+        username = "dominicegginton";
+        homeDirectory = "/Users/dominicegginton";
         stateVersion = "26.11";
       };
     };
