@@ -25,21 +25,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
+      - uses: cachix/install-nix-action@v31
       - uses: determinatesystems/flake-checker-action@v14
 
   pre-commit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
+      - uses: cachix/install-nix-action@v31
       - run: nix develop -c pre-commit run --all-files
 
   topology:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
+      - uses: cachix/install-nix-action@v31
       - run: nix build -L .\#packages.x86_64-linux.topology
       - uses: actions/upload-artifact@v7
         with:
@@ -54,7 +54,7 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
+      - uses: cachix/install-nix-action@v31
       - id: set-matrix
         name: Generate Nix Matrix
         run: |
@@ -71,9 +71,7 @@ jobs:
       matrix: ${{ fromJSON(needs.nix-matrix.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
-        with:
-          free-disk-space: true
+      - uses: cachix/install-nix-action@v31
       - run: nix build -L '.#${{ matrix.attr }}'
       - name: Upload ISO artifact
         if: contains(matrix.attr, 'infector-iso')
@@ -93,9 +91,7 @@ jobs:
       WORKSTATION_HOSTNAME: "MCCLT5CG53030HM"
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/install-nix
-        with:
-          free-disk-space: true
+      - uses: cachix/install-nix-action@v31
       - run: nix build -L .#nixosConfigurations."${{ env.WORKSTATION_HOSTNAME }}-wsl".config.system.build.tarballBuilder
       - run: sudo ./result/bin/nixos-wsl-tarball-builder "${{ env.WORKSTATION_HOSTNAME }}-wsl.tar.gz"
       - uses: actions/upload-artifact@v7

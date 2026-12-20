@@ -195,9 +195,6 @@
       };
     };
 
-    # Enable Home Assistant Service
-    home-assistant.enable = true;
-
     # Enable Taildrive File Sharing (Self-hosted Google Drive replacement)
     taildrive = {
       enable = true;
@@ -214,27 +211,6 @@
     # Enable SilverBullet Notes Services
     silverbullet.enable = true;
 
-    # Enable VS Code Server Service
-    code-server.enable = true;
-
-    # Enable Ollama AI Service with preloaded models
-    ollama = {
-      enable = true;
-      package = pkgs.ollama;
-      loadModels = [
-        "llama3.2:3b"
-        "deepseek-r1:1.5b"
-        "qwen2.5-coder:3b"
-        "phi3.5:3.8b"
-      ];
-    };
-
-    # Enable Open WebUI for Ollama
-    open-webui.enable = false;
-
-    # Enable Nix Distributed Build and Harmonia services (Machine Mesh)
-    nix-builder.enable = true;
-    harmonia-custom.enable = true;
   };
 
   # Hardware-accelerated graphics drivers for VA-API media transcoding

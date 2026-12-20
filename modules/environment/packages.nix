@@ -5,7 +5,7 @@
 }:
 
 let
-  hasGraphical = config.display.gnome.enable config.display.driftwm.enable;
+  hasGraphical = config.display.gnome.enable || config.display.driftwm.enable;
 in
 {
   # Core system packages

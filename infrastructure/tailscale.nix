@@ -53,26 +53,6 @@ let
       name = "transmission";
       tags = [ "tag:service-transmission" ];
     }
-    {
-      name = "cache";
-      tags = [ "tag:service-cache" ];
-      waitFor = "10s";
-    }
-    {
-      name = "ollama";
-      tags = [ "tag:service-ollama" ];
-      waitFor = "10s";
-    }
-    {
-      name = "code-server";
-      tags = [ "tag:service-code-server" ];
-      waitFor = "10s";
-    }
-    {
-      name = "home-assistant";
-      tags = [ "tag:service-home-assistant" ];
-      waitFor = "10s";
-    }
   ];
 in
 

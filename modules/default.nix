@@ -74,9 +74,7 @@ rec {
     ./security/yubikey.nix
 
     # Service
-    ./services/bitmagnet.nix
     ./services/calmav.nix
-    ./services/code-server.nix
     ./services/displaymanager.nix
     ./services/fail2ban.nix
     ./services/flatpak.nix
@@ -84,15 +82,12 @@ rec {
     ./services/gcp-logging.nix
     ./services/github-runner.nix
     ./services/getty.nix
-    ./services/harmonia.nix
-    ./services/home-assistant.nix
     ./services/immich.nix
     ./services/jellyfin.nix
     ./services/journald.nix
     ./services/logind.nix
     ./services/nginx.nix
     ./services/nix-builder.nix
-    ./services/ollama.nix
     ./services/open-webui.nix
     ./services/pipewire.nix
     ./services/restic.nix

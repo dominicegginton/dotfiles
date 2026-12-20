@@ -81,9 +81,6 @@ rec {
         buildInputs = (oldAttrs.buildInputs or [ ]) ++ [ final.libdisplay-info ];
       });
 
-      # Amber package from the maintainer's flake
-      amber = self.inputs.amber.packages.${prev.system}.default;
-
       # Topology output is now a package
       topology = self.outputs.packages.${final.system}.topology;
 

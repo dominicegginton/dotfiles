@@ -15,7 +15,6 @@ in
     boot = {
       # Boot verbosity and logging
       consoleLogLevel = lib.mkDefault 0; # Log all boot messages
-      initrd.verbose = lib.mkDefault false; # Disable verbose initrd
 
       # Boot loader configuration
       loader = {

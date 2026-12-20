@@ -22,9 +22,6 @@ in
         host = lib.mkDefault "127.0.0.1";
         port = lib.mkDefault 8080;
         openFirewall = lib.mkDefault false;
-        environment = {
-          OLLAMA_API_BASE_URL = lib.mkDefault "http://127.0.0.1:${toString config.services.ollama.port}";
-        };
       };
 
       # Expose Open WebUI interface over Tailscale using tsnsrv

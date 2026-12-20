@@ -2,7 +2,6 @@
 , osConfig
 , pkgs
 , config
-, tailnet
 , ...
 }:
 
@@ -27,11 +26,6 @@ in
         ".gitconfig".source = ./sources/.gitconfig;
         ".gitignore".source = ./sources/.gitignore;
         ".ideavimrc".source = ./sources/.ideavimrc;
-        ".local/share/code-server/User/settings.json" =
-          lib.mkIf (osConfig ? services.code-server && osConfig.services.code-server.enable) {
-            text = builtins.toJSON config.programs.vscode.profiles.default.userSettings;
-          };
-        # Custom tool configuration for TWM
         ".config/twm/twm.yaml".text = ''
           search_paths:
             - "~/.dotfiles"
@@ -302,7 +296,6 @@ in
         (
           pkgs.stdenv.hostPlatform.isDarwin
           || (osConfig ? programs.vscode && osConfig.programs.vscode.enable)
-          || (osConfig ? services.code-server && osConfig.services.code-server.enable)
         )
         {
           enable = true;
@@ -342,13 +335,6 @@ in
                 iconTheme = null;
                 tree.indent = 12;
               };
-              github.copilot.enable = {
-                "*" = true;
-                plaintext = false;
-                markdown = true;
-                scminput = false;
-              };
-              ollama.endpoint = "https://ollama.${tailnet}";
             };
           };
         };

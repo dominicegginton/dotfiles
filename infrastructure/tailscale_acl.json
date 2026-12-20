@@ -90,38 +90,6 @@
       "src": ["*"],
       "dst": ["tag:service-immich"],
       "ip":  ["*"]
-    },
-
-    {
-      "src": ["*"],
-      "dst": ["tag:service-cache"],
-      "ip":  ["*"]
-    },
-
-    {
-      "src": ["*"],
-      "dst": ["tag:service-ollama"],
-      "ip":  ["*"]
-    },
-
-    {
-      "src": [
-        "dominic.egginton@gmail.com",
-        "tag:device-latitude-7390"
-      ],
-      "dst": ["tag:service-code-server"],
-      "ip":  ["*"]
-    },
-
-    {
-      "src": [
-        "dominic.egginton@gmail.com",
-        "tag:device-latitude-7390",
-        "tag:device-steamdeck",
-        "tag:device-steammachine"
-      ],
-      "dst": ["tag:service-home-assistant"],
-      "ip":  ["*"]
     }
   ],
 
@@ -145,11 +113,7 @@
     "tag:service-silverbullet": ["autogroup:admin"],
     "tag:service-frigate":      ["autogroup:admin"],
     "tag:service-jellyfin":     ["autogroup:admin"],
-    "tag:service-cache":        ["autogroup:admin"],
-    "tag:service-transmission": ["autogroup:admin"],
-    "tag:service-ollama":       ["autogroup:admin"],
-    "tag:service-code-server":  ["autogroup:admin"],
-    "tag:service-home-assistant": ["autogroup:admin"]
+    "tag:service-transmission": ["autogroup:admin"]
   },
 
   "ssh": [
@@ -203,9 +167,6 @@
         "tag:service-frigate:443",
         "tag:service-silverbullet:443",
         "tag:service-idp:80",
-        "tag:service-ollama:443",
-        "tag:service-code-server:443",
-        "tag:service-home-assistant:443",
         "tag:device-latitude-7390:443",
         "tag:device-latitude-7390:8080",
         "tag:device-ghost-gs60:443",
@@ -217,9 +178,7 @@
       "accept": [
         "tag:service-transmission:80",
         "tag:service-frigate:443",
-        "tag:service-jellyfin:8080",
-        "tag:service-ollama:443",
-        "tag:service-code-server:443"
+        "tag:service-jellyfin:8080"
       ]
     }
   ],

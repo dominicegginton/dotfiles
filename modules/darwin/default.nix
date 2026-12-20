@@ -14,7 +14,21 @@
 
   programs.zsh.enable = true;
 
-  environment.systemPackages = [ pkgs.git-lfs ];
+  environment.systemPackages = with pkgs; [
+    curl
+    git
+    git-lfs
+    gitleaks
+    gnupg
+    nix-gc-dangling-links
+    nix-output-monitor
+    openssh
+    openssl
+    pinentry-curses
+    socat
+    wget
+    sc
+  ];
 
   home-manager = {
     useGlobalPkgs = true;

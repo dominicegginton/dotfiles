@@ -27,7 +27,6 @@ Declarative - Hardened - Amnesic - Orchestrated NixOS
   - Journald logs ship to GCP Cloud Logging via a Vector agent.
   - Automated systemd cloud backups to GCS buckets.
   - Infrastructure-wide singleton service enforcement via static module assertions (`lib.mkSingletonAssertion`) preventing multi-host configuration conflicts.
-  - Private Harmonia binary cache for faster Nix deployments.
   - Self-hosted GitHub Actions runner orchestration on NixOS.
   - Host network topology generated natively via `nix-topology`.
   - OIDC/OAuth2 backed by Tailscale identities for SSO across all services.
@@ -38,10 +37,6 @@ Declarative - Hardened - Amnesic - Orchestrated NixOS
   - Gaming & HTPC consoles with SteamOS (`steamdeck` and `steammachine`) via Jovian-NixOS.
   - Custom desktop tooling: Sherlock launcher and solar-based automatic light/dark theme switcher.
   - Containerized Android apps via Waydroid alongside Docker and Flatpak support.
-- **Declarative Self-Hosted Services**:
-  - Media & Home Automation: Home Assistant, Frigate (AI NVR), Jellyfin, BitMagnet, and Transmission.
-  - Productivity & Knowledge: Immich (photo management), SilverBullet, and OnlyOffice DocumentServer.
-  - Infrastructure & Monitoring: Secure access over Tailnet VPN.
 
 ## Documentation
 

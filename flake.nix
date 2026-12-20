@@ -39,12 +39,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Amber package from the dotfiles maintainer's flake collection
-    amber = {
-      url = "github:dominicegginton/amber";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Generate network and infrastructure topology diagrams from NixOS configurations
     nix-topology = {
       url = "github:oddlama/nix-topology";
@@ -138,12 +132,20 @@
 
       # Supported systems for multi-platform outputs
       systems = lib.intersectLists lib.systems.flakeExposed lib.platforms.linux;
+      darwinDevShellSystems = lib.intersectLists lib.systems.flakeExposed lib.platforms.darwin;
 
       # Helper to generate attributes for all systems
       forAllSystems = lib.genAttrs systems;
 
       # Combine the categorized allowlists for all configured systems.
       unfreePackages = lib.concatLists (lib.attrValues (import ./lib/unfree-packages.nix));
+      nixpkgsOverlays = with self.inputs; [
+        nix-topology.overlays.default
+        nix-topology.overlays.topology
+        run0-sudo-shim.overlays.default
+        self.outputs.overlays.default
+        self.outputs.overlays.withSbom
+      ];
 
       # nixos-images still sets an initrd option removed by newer nixpkgs.
       # TODO: Remove this override and its installer call sites once nixos-images fixes the removed option.
@@ -172,15 +174,22 @@
             nvidia.acceptLicense = true;
           };
           # Apply system-wide overlays
-          overlays = with self.inputs; [
-            nix-topology.overlays.default
-            nix-topology.overlays.topology
-            run0-sudo-shim.overlays.default
-            self.outputs.overlays.default
-            self.outputs.overlays.withSbom
-          ];
+          overlays = nixpkgsOverlays;
         }
       );
+
+      darwinDevShellPkgs = lib.genAttrs darwinDevShellSystems (
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) unfreePackages;
+          overlays = nixpkgsOverlays;
+        }
+      );
+      devShellSystems = systems ++ darwinDevShellSystems;
+      devShellPkgs = nixpkgsFor // darwinDevShellPkgs;
+
+      gitHooksCheckFor = pkgs: import ./pkgs/git-hooks.nix { inherit git-hooks pkgs; };
 
       githubPlatforms = lib.attrNames nix-github-actions.lib.githubPlatforms;
 
@@ -226,37 +235,7 @@
         in
         {
           # Git pre-commit hooks check
-          git-hooks-check = git-hooks.lib.${system}.run {
-            src = ./.;
-            hooks = {
-              check-merge-conflicts.enable = true;
-              end-of-file-fixer.enable = true;
-              trim-trailing-whitespace.enable = true;
-              deadnix.enable = true;
-              statix.enable = true;
-              nixpkgs-fmt.enable = true;
-              actionlint.enable = true;
-              prettier = {
-                enable = true;
-                settings = {
-                  print-width = 100;
-                  prose-wrap = "preserve";
-                };
-                excludes = [
-                  "infrastructure/tailscale_acl\\.json$"
-                  "infrastructure/config\\.tf\\.json$"
-                  "^secrets/.*\\.ya?ml$"
-                ];
-              };
-              gitleaks = {
-                enable = true;
-                name = "gitleaks";
-                entry = "${pkgs.gitleaks}/bin/gitleaks protect --staged --verbose";
-                args = [ ];
-                pass_filenames = false;
-              };
-            };
-          };
+          git-hooks-check = gitHooksCheckFor pkgs;
 
           # Network topology diagram
           topology = self.outputs.packages.${system}.topology;
@@ -309,10 +288,14 @@
       );
 
       # Development shells for various tasks
-      devShells = forAllSystems (system: {
-        default = nixpkgsFor.${system}.callPackage ./shell.nix {
+      devShells = lib.genAttrs devShellSystems (system: {
+        default = devShellPkgs.${system}.callPackage ./shell.nix {
           terranix = self.inputs.terranix;
-          gitHooksCheck = self.outputs.checks.${system}.git-hooks-check;
+          gitHooksCheck =
+            if builtins.elem system systems then
+              self.outputs.checks.${system}.git-hooks-check
+            else
+              gitHooksCheckFor devShellPkgs.${system};
         };
       });
 

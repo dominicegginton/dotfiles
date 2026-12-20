@@ -1,4 +1,4 @@
-{ config, lib, pkgs, tailnet, ... }:
+{ lib, tailnet, ... }:
 
 {
   services.tailscale.enable = lib.mkDefault true;
