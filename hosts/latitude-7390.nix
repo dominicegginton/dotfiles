@@ -86,7 +86,6 @@
 
   # Graphical desktop environments
   display.gnome.enable = true;
-  display.driftwm.enable = true;
 
   topology.self.hardware.info = "Workstation";
 }
