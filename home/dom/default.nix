@@ -300,7 +300,8 @@ in
 
       vscode = lib.mkIf
         (
-          (osConfig ? programs.vscode && osConfig.programs.vscode.enable)
+          pkgs.stdenv.hostPlatform.isDarwin
+          || (osConfig ? programs.vscode && osConfig.programs.vscode.enable)
           || (osConfig ? services.code-server && osConfig.services.code-server.enable)
         )
         {
@@ -310,7 +311,6 @@ in
               vscodevim.vim
               github.vscode-pull-request-github
               github.vscode-github-actions
-              github.copilot
               docker.docker
               bbenoist.nix
               jnoortheen.nix-ide
