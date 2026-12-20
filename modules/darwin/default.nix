@@ -1,4 +1,4 @@
-{ lib, self, tailnet, ... }:
+{ lib, pkgs, self, tailnet, ... }:
 
 {
   nixpkgs = {
@@ -13,6 +13,8 @@
   ];
 
   programs.zsh.enable = true;
+
+  environment.systemPackages = [ pkgs.git-lfs ];
 
   home-manager = {
     useGlobalPkgs = true;

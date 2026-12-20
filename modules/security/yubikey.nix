@@ -8,7 +8,7 @@ let
   cfg = config.security.yubikey;
 
   isGraphical =
-    config.display.gnome.enable || config.display.niri.enable || config.display.driftwm.enable;
+    config.display.gnome.enable || config.display.driftwm.enable;
 
   topologyContent = builtins.readFile ../../topology.nix;
   homeNetworkKey =
@@ -113,7 +113,7 @@ in
       # Lock Screens & Screensavers
       gnome-screensaver.u2fAuth = lib.mkIf config.services.displayManager.gdm.enable (lib.mkDefault true);
       gnome-shell.u2fAuth = lib.mkIf config.services.displayManager.gdm.enable (lib.mkDefault true);
-      swaylock.u2fAuth = lib.mkIf config.display.niri.enable (lib.mkDefault true);
+      swaylock.u2fAuth = lib.mkDefault true;
       i3lock.u2fAuth = lib.mkIf (config.services.xserver.windowManager.i3.enable or false) (
         lib.mkDefault true
       );

@@ -10,7 +10,7 @@
       enable = lib.mkForce true; # Always enable GnuPG agent
       enableSSHSupport = lib.mkDefault true; # Enable SSH support through GnuPG agent
       pinentryPackage = lib.mkDefault (
-        if (config.display.gnome.enable || config.display.niri.enable || config.display.driftwm.enable) then
+        if (config.display.gnome.enable || config.display.driftwm.enable) then
           pkgs.pinentry-gnome3
         else
           pkgs.pinentry-curses
