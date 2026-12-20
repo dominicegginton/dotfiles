@@ -174,6 +174,7 @@ provider "registry.terraform.io/carbans/nextdns" {
   constraints = "0.2.2"
   hashes = [
     "h1:eKnadwUg75WmZGIkUAcDGcRSR0Ieaue4f3WkcnP3BSk=",
+    "h1:mbDcdRgWu6nJNFAp7ZskKnuf+MJYhiFcjqRZv5dNJtY=",
     "zh:0ebd389adfc368647cbab92e0d67568de306f4f3c82bc0632afb90d6d9e55a78",
     "zh:1c3e89cf19118fc07d7b04257251fc9897e722c16e0a0df7b07fcd261f8c12e7",
     "zh:22ed0cb6ce17c3541086232ae4ec7f6a0bb25d724e47805c5fe03dc78b91078b",
