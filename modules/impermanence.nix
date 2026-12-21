@@ -8,8 +8,13 @@
 let
   cfg = config.impermanence;
   systemdInitrd =
-    lib.hasAttrByPath [ "boot" "initrd" "systemd" "enable" ] options
-    && config.boot.initrd.systemd.enable;
+    if lib.hasAttrByPath [ "boot" "initrd" "systemd" "enable" ] options then
+      if options.boot.initrd.systemd.enable.visible or true then
+        config.boot.initrd.systemd.enable
+      else
+        true
+    else
+      false;
 
   rollbackScript = ''
     MNT_DEV=""
