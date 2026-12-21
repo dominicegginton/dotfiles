@@ -7,14 +7,10 @@
 
 let
   cfg = config.impermanence;
+  # TODO: Remove scripted initrd support and this compatibility check once older nixpkgs support is dropped.
   systemdInitrd =
-    if lib.hasAttrByPath [ "boot" "initrd" "systemd" "enable" ] options then
-      if options.boot.initrd.systemd.enable.visible or true then
-        config.boot.initrd.systemd.enable
-      else
-        true
-    else
-      false;
+    !(options.boot.initrd.systemd.enable.visible or true)
+    || config.boot.initrd.systemd.enable;
 
   rollbackScript = ''
     MNT_DEV=""
@@ -78,7 +74,7 @@ in
       kernelModules = [ "btrfs" ];
 
       # Rollback root filesystem to a blank state on every boot
-      # Use systemd initrd when available; otherwise use scripted initrd.
+      # Support both scripted initrd and systemd initrd
       postDeviceCommands = lib.mkIf (!systemdInitrd) (lib.mkAfter rollbackScript);
 
       systemd.services.rollback = lib.mkIf systemdInitrd {

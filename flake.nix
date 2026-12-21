@@ -2,7 +2,7 @@
   # External flake inputs
   inputs = {
     # Core NixOS and Nixpkgs source
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Declarative macOS system configuration
     nix-darwin = {
