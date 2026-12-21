@@ -23,8 +23,10 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      openscap
-      scap-security-guide
+      # temp - disable openscap until it is fixed in nixpkgs
+      # todo - bundle a minimal custom XCCDF checklist and OVAL check into a single SCAP Source DataStream XML file
+      # openscap
+      # scap-security-guide
     ];
 
     # Enable and configure Stunnel FIPS mode globally if the stunnel service is ever enabled
