@@ -134,9 +134,12 @@
       # Supported systems for multi-platform outputs
       systems = lib.intersectLists lib.systems.flakeExposed lib.platforms.linux;
       darwinDevShellSystems = lib.intersectLists lib.systems.flakeExposed lib.platforms.darwin;
+      darwinSystems = lib.intersectLists lib.systems.flakeExposed lib.platforms.darwin;
+      supportedSystems = systems ++ darwinSystems;
 
       # Helper to generate attributes for all systems
       forAllSystems = lib.genAttrs systems;
+      forAllSupportedSystems = lib.genAttrs supportedSystems;
 
       # Combine the categorized allowlists for all configured systems.
       unfreePackages = lib.concatLists (lib.attrValues (import ./lib/unfree-packages.nix));
@@ -164,8 +167,8 @@
             };
         };
 
-      # Configured nixpkgs instances for each system
-      nixpkgsFor = forAllSystems (
+      # Configured nixpkgs instances for each supported system
+      nixpkgsFor = forAllSupportedSystems (
         system:
         import nixpkgs {
           inherit system;
@@ -179,16 +182,8 @@
         }
       );
 
-      darwinDevShellPkgs = lib.genAttrs darwinDevShellSystems (
-        system:
-        import nixpkgs {
-          inherit system;
-          config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) unfreePackages;
-          overlays = nixpkgsOverlays;
-        }
-      );
       devShellSystems = systems ++ darwinDevShellSystems;
-      devShellPkgs = nixpkgsFor // darwinDevShellPkgs;
+      devShellPkgs = nixpkgsFor;
 
       gitHooksCheckFor = pkgs: import ./pkgs/git-hooks.nix { inherit git-hooks pkgs; };
 
@@ -235,13 +230,8 @@
           pkgs = nixpkgsFor.${system};
         in
         {
-          # Git pre-commit hooks check
           git-hooks-check = gitHooksCheckFor pkgs;
-
-          # Network topology diagram
           topology = self.outputs.packages.${system}.topology;
-
-          # Development shells
           devShell-default = self.outputs.devShells.${system}.default;
         }
         // lib.optionalAttrs (system == "x86_64-linux") {
@@ -261,7 +251,7 @@
       legacyPackages = nixpkgsFor;
 
       # System-specific packages (like network topology and ISO images)
-      packages = forAllSystems (
+      packages = forAllSupportedSystems (
         system:
         {
           # Terranix evaluated Terraform JSON configuration
@@ -271,7 +261,9 @@
             modules = [ ./infrastructure ];
           };
 
-          # Network topology diagram
+          # Network topology diagram (Linux only since nix-topology is Linux-centric)
+        }
+        // lib.optionalAttrs (builtins.elem system systems) {
           topology =
             (import self.inputs.nix-topology {
               pkgs = nixpkgsFor.${system};
