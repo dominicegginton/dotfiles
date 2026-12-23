@@ -6,6 +6,10 @@
 
 with config.lib.topology;
 
+let
+  isNotUserspaceNetworking = config.services.tailscale.interfaceName != "userspace-networking";
+in
+
 {
   networking = {
     hostName = lib.mkDefault hostname;
@@ -16,11 +20,7 @@ with config.lib.topology;
       enable = lib.mkDefault true;
       # Trust all traffic from the Tailscale interface
       trustedInterfaces = lib.mkDefault (
-        lib.optional
-          (
-            config.services.tailscale.interfaceName != "userspace-networking"
-          )
-          config.services.tailscale.interfaceName
+        lib.optional isNotUserspaceNetworking config.services.tailscale.interfaceName
       );
       # Loose reverse path filtering for Tailscale compatibility
       checkReversePath = lib.mkDefault "loose";

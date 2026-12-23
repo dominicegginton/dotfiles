@@ -16,7 +16,9 @@ in
     };
     authorizedKeys = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ ];
+      default = [
+        "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM2oqZMUsJH/AV7045JmChS2Uf5Z2hA7KfLCC4wxyCAj nix builder key"
+      ];
       description = "SSH public keys for the nix-builder user.";
     };
   };

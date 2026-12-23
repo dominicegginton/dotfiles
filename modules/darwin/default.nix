@@ -53,6 +53,7 @@
     socat
     wget
     sc
+    caffinate
   ];
 
   home-manager = {

@@ -30,6 +30,7 @@ in
       vlock
       wget
       sc
+      caffinate
     ]
     ++ lib.optional (!config.wsl.enable) run0-sudo-shim
     ++ lib.optional hasGraphical vimb;

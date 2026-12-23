@@ -1,8 +1,5 @@
-{ lib
-, writeShellScriptBin
-, caffeinate ? null
+{ writeShellScriptBin
 , stdenv
-,
 }:
 
 writeShellScriptBin "caffinate" (

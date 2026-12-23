@@ -126,7 +126,8 @@
       "users":  [
         "autogroup:nonroot",
         "root",
-        "dom"
+        "dom",
+        "nix-builder"
       ],
       "action": "accept"
     }
@@ -192,7 +193,8 @@
       ],
       "accept": [
         "root",
-        "dom"
+        "dom",
+        "nix-builder"
       ]
     },
     {
@@ -200,7 +202,8 @@
       "dst": ["tag:device-ghost-gs60"],
       "accept": [
         "root",
-        "dom"
+        "dom",
+        "nix-builder"
       ]
     }
   ]
