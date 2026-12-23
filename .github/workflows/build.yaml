@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Build Infector ISO
         run: nix build -L .#packages.x86_64-linux.infector-iso
       - name: Upload Infector ISO
@@ -28,7 +28,7 @@ jobs:
       WORKSTATION_HOSTNAME: "MCCLT5CG53030HM"
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix build -L .#nixosConfigurations."${{ env.WORKSTATION_HOSTNAME }}-wsl".config.system.build.tarballBuilder
       - run: sudo ./result/bin/nixos-wsl-tarball-builder "${{ env.WORKSTATION_HOSTNAME }}-wsl.tar.gz"
       - uses: actions/upload-artifact@v7
