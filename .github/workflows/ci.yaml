@@ -25,14 +25,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - uses: determinatesystems/flake-checker-action@v14
 
   darwin-eval:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Evaluate macOS system configuration
         run: nix eval --raw .#darwinConfigurations.macos.config.system.build.toplevel.drvPath
 
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Evaluate NixOS system configurations
         run: |
           nix eval --json '.#nixosConfigurations' --apply 'builtins.mapAttrs (_: config: config.config.system.build.toplevel.drvPath)'
@@ -49,5 +49,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix develop -c pre-commit run --all-files
