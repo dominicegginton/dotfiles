@@ -119,6 +119,8 @@ in
         "homebrew"
         ".ssh"
         ".local/share/keyrings"
+        ".config/antigravity"
+        ".antigravity"
       ];
     };
   };

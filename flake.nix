@@ -97,6 +97,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Little Arms — Native Linux desktop client for Rex
+    little-arms = {
+      url = "github:ryanrhughes/little-arms";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Seamless git hooks integration
     git-hooks = {
       url = "github:cachix/git-hooks.nix";

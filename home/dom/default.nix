@@ -161,6 +161,7 @@ in
       packages =
         with pkgs;
         [
+          antigravity-cli
           bat
           eza
           gh-markdown-preview

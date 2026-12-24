@@ -12,6 +12,7 @@ in
   environment.systemPackages =
     with pkgs;
     [
+      antigravity-cli
       bubblewrap
       clamav
       curl

@@ -58,10 +58,8 @@ rec {
       my-shell = final.callPackage ./pkgs/shell { };
       my-shell-settings = final.callPackage ./pkgs/shell-settings { };
       plymouth-theme = final.callPackage ./pkgs/plymouth-theme.nix { };
-      rex =
-        if self.inputs ? rex && self.inputs.rex ? packages && self.inputs.rex.packages ? ${final.system}
-        then self.inputs.rex.packages.${final.system}.default
-        else final.callPackage ./pkgs/rex.nix { };
+      rex = self.inputs.rex.packages.${final.system}.default;
+      little-arms = self.inputs.little-arms.packages.${final.system}.default;
       theme = final.callPackage ./pkgs/theme.nix { };
       twx = final.callPackage ./pkgs/twx.nix { };
       youtube-tv = prev.callPackage ./pkgs/youtube-tv.nix { };

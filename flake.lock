@@ -283,6 +283,26 @@
         "type": "github"
       }
     },
+    "little-arms": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797449490,
+        "narHash": "sha256-BNklf4Ou56GhRVX35EppTfA1gDB5llARpBskzQ2SBhc=",
+        "owner": "ryanrhughes",
+        "repo": "little-arms",
+        "rev": "06d800d477355ffe4202a49f6b799504b6ec4121",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryanrhughes",
+        "repo": "little-arms",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -583,6 +603,7 @@
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "jovian": "jovian",
+        "little-arms": "little-arms",
         "nix-darwin": "nix-darwin",
         "nix-github-actions": "nix-github-actions_2",
         "nix-topology": "nix-topology",
