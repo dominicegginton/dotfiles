@@ -31,9 +31,6 @@ in
     security.rtkit.enable = lib.mkDefault true;
     hardware.bluetooth.enable = lib.mkDefault true;
 
-    # Enable Nix Distributed Build client
-    services.nix-builder.client.enable = lib.mkDefault true;
-
     # Persistent storage for Jovian SteamOS and Decky Loader data
     environment.persistence."/persist" = lib.mkIf config.impermanence.enable {
       directories = [ "/var/lib/decky-loader" ];

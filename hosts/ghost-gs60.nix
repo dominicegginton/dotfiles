@@ -124,9 +124,6 @@
     logind.settings.Login.HandleLidSwitch = "ignore";
     upower.ignoreLid = true;
 
-    # Enable Nix Distributed Build Server
-    nix-builder.enable = true;
-
     # Thermal daemon to regulate temperature on headless laptop server
     thermald.enable = true;
 

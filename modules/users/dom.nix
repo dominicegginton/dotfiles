@@ -9,7 +9,6 @@ with lib;
 
 let
   username = "dom";
-
 in
 
 {
