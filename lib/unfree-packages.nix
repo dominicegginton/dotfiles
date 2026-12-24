@@ -2,6 +2,7 @@
   development = [
     "acli"
     "acli-unwrapped"
+    "antigravity-cli"
     "gateway"
     "github-copilot-cli"
     "sonar-scanner"
