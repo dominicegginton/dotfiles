@@ -80,7 +80,11 @@
   # Services configuration
   services = {
     thermald.enable = true; # Intel thermal management daemon
-    rex.enable = true; # Enable Rex terminal multiplexer server
+    # Enable Rex terminal multiplexer login server with Tailscale Serve integration
+    rex.loginServer = {
+        enable = true;
+        tailscaleServe.enable = true;
+    };
   };
 
   # Graphical desktop environments

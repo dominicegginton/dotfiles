@@ -53,7 +53,7 @@ in
     })
 
     (lib.mkIf (cfg.client.little-arms.enable && pkgs ? little-arms && pkgs.little-arms != null) {
-      environment.systemPackages = [ pkgs.little-arms ];
+      # environment.systemPackages = [ pkgs.little-arms ];
     })
   ];
 }

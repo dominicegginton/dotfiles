@@ -46,6 +46,7 @@ in
         "lpadmin"
         "docker"
         "fuse"
+        "rex"
       ];
       # SSH access configuration
       openssh = {
