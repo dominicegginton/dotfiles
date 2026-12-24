@@ -133,8 +133,13 @@
     # Enable Tailscale Identity Provider (IdP)
     tsidp.enable = true;
 
-    # Enable Rex terminal multiplexer server
-    rex.enable = true;
+    # Enable Rex terminal multiplexer login server with Tailscale Serve integration
+    rex = {
+      loginServer = {
+        enable = true;
+        tailscaleServe.enable = true;
+      };
+    };
 
     # Enable Immich Photos/Video Management Services with CUDA acceleration
     immich = {

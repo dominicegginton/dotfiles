@@ -46,6 +46,7 @@ nixpkgsLib.nixosSystem {
       driftwm.nixosModules.default
       jovian.nixosModules.default
       run0-sudo-shim.nixosModules.default
+      rex.nixosModules.default
       ../modules
       ../hosts/${hostname}.nix
     ]

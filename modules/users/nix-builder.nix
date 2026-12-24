@@ -12,4 +12,3 @@ with lib;
     hashedPassword = lib.mkDefault null;
   };
 }
-
