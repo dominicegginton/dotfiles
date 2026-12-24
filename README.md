@@ -10,7 +10,7 @@ Declarative - Hardened - Amnesic - Orchestrated NixOS
 
 - **Nix-Native OS & Environments**:
   - 100% declarative system and user configs via Nix Flakes & Home Manager.
-  - Multi-platform support: bare-metal, virtual machines, and WSL.
+  - Multi-platform support: bare-metal, virtual machines, Darwin & WSL.
   - Custom package overlays, automated store garbage collection and scheduled system upgrades.
 - **Hardening, Security & Compliance**:
   - **Fortified Kernel**: Strict sysctls, Yama, ASLR, and memory scrubbing.
@@ -26,17 +26,11 @@ Declarative - Hardened - Amnesic - Orchestrated NixOS
   - Live installer ISO (`infector`) built with automated random root passwords, TTY QR code output, and TUI image burning (`burn-infector` with Caligula).
   - Journald logs ship to GCP Cloud Logging via a Vector agent.
   - Automated systemd cloud backups to GCS buckets.
-  - Infrastructure-wide singleton service enforcement via static module assertions (`lib.mkSingletonAssertion`) preventing multi-host configuration conflicts.
-  - Self-hosted GitHub Actions runner orchestration on NixOS.
   - Host network topology generated natively via `nix-topology`.
   - OIDC/OAuth2 backed by Tailscale identities for SSO across all services.
-  - Plan 9-inspired distributed namespace using Tailscale for the encrypted mesh, 9P for mountable resource namespaces, and a composed `/srv/plan9` tree for storage, services, builds, apps, and namespace views.
-  - Linux-first approximation of Plan 9: service discovery, remote mounts, and networked resource trees rather than a full kernel-native Plan 9 OS.
 - **Desktop Environments & Utilities**:
   - Wayland-native GNOME desktop experience.
   - Gaming & HTPC consoles with SteamOS (`steamdeck` and `steammachine`) via Jovian-NixOS.
-  - Custom desktop tooling: Sherlock launcher and solar-based automatic light/dark theme switcher.
-  - Containerized Android apps via Waydroid alongside Docker and Flatpak support.
 
 ## Documentation
 

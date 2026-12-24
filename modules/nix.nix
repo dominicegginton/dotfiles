@@ -37,20 +37,10 @@ in
 
     # Nix daemon and CLI settings
     settings = {
-      # Binary caches / substituters (only include Tailscale cache if Tailscale is enabled)
-      substituters = lib.mkForce (
-        [
-          "https://cache.nixos.org"
-        ]
-        ++ lib.optional config.services.tailscale.enable "https://cache.soay-puffin.ts.net"
-      );
+      # Binary caches / substituters
+      substituters = lib.mkForce ["https://cache.nixos.org"];
 
-      trusted-public-keys = lib.mkForce (
-        [
-          "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        ]
-        ++ lib.optional config.services.tailscale.enable "cache.soay-puffin.ts.net-1:INPz04sFo27aRWo+TRtwkJHLwwxmouXDiFwt3aBXRlk="
-      );
+      trusted-public-keys = lib.mkForce ["cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="];
 
       # Enable experimental features for modern Nix workflows
       experimental-features = [
