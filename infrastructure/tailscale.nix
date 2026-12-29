@@ -1,6 +1,6 @@
 # infrastructure/tailscale.nix
 #
-# Tailscale network configuration, ACLs, logstreaming, and device authorizations in Terranix Nix.
+# Tailscale network configuration, ACLs, and device authorizations in Terranix Nix.
 
 { config, lib, ... }:
 
@@ -95,18 +95,6 @@ in
     tailscale_acl.acl = {
       acl = builtins.readFile ./tailscale_acl.json;
       overwrite_existing_content = true;
-    };
-
-    tailscale_logstream_configuration.gcs_logstream = {
-      log_type = "configuration";
-      destination_type = "gcs";
-      gcs_bucket = "\${google_storage_bucket.tailscale_logs.name}";
-      gcs_credentials = "\${base64decode(google_service_account_key.tailscale_logstream.private_key)}";
-      gcs_scopes = [ "https://www.googleapis.com/auth/devstorage.read_write" ];
-
-      lifecycle = {
-        ignore_changes = [ "gcs_credentials" ];
-      };
     };
 
     # Declarative device authorizations

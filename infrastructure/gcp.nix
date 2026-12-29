@@ -159,16 +159,6 @@ in
         };
       };
 
-      tailscale_logs = {
-        name = "tailscale-logs-\${random_id.terraform_remote_backend.hex}";
-        location = "EUROPE-WEST2";
-        force_destroy = false;
-        public_access_prevention = "enforced";
-        uniform_bucket_level_access = true;
-        versioning = {
-          enabled = true;
-        };
-      };
     };
 
     google_service_account = {
@@ -185,11 +175,6 @@ in
       frigate_backup = {
         account_id = "frigate-backup";
         display_name = "Frigate Backup Service Account";
-      };
-
-      tailscale_logstream = {
-        account_id = "tailscale-logstream";
-        display_name = "Tailscale Logstream Service Account";
       };
 
       gcp_logging = {
@@ -209,10 +194,6 @@ in
 
       frigate_backup = {
         service_account_id = "\${google_service_account.frigate_backup.name}";
-      };
-
-      tailscale_logstream = {
-        service_account_id = "\${google_service_account.tailscale_logstream.name}";
       };
 
       gcp_logging = {
@@ -239,11 +220,6 @@ in
         member = "serviceAccount:\${google_service_account.frigate_backup.email}";
       };
 
-      tailscale_logstream = {
-        bucket = "\${google_storage_bucket.tailscale_logs.name}";
-        role = "roles/storage.objectAdmin";
-        member = "serviceAccount:\${google_service_account.tailscale_logstream.email}";
-      };
     };
 
     google_project_iam_member.gcp_logging_writer = {
