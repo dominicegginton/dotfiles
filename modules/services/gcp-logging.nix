@@ -132,6 +132,14 @@ in
                   abort
                 }
 
+                # Frigate's live UI repeatedly fetches thumbnails and preview video.
+                if ._SYSTEMD_UNIT == "tsnsrv-frigate.service" &&
+                  ._TRANSPORT == "stdout" && .PRIORITY == "6" &&
+                  match(msg, r' INFO served original="?(/api/[^/? ]+/latest\.webp([?" ]|$)|/clips/previews/[^ ]+)') &&
+                  match(msg, r' http_status=(200|206)$') {
+                  abort
+                }
+
                 # Map journald PRIORITY (syslog 0-7) to GCP severity strings
                 p = to_int(.PRIORITY) ?? 6
 
