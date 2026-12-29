@@ -29,7 +29,7 @@ in
         Type = "oneshot";
         ExecStart = "${pkgs.systemd}/bin/systemctl ${systemctlCheckInhibitorFlag} reboot";
         Restart = "on-failure";
-        RestartSec = "60s";
+        RestartSec = "1h";
       };
     };
   };
