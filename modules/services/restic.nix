@@ -37,20 +37,16 @@
           serviceConfig = {
             Type = "notify";
             NotifyAccess = "all";
-            ExecStart = lib.escapeShellArgs [
-              "${pkgs.systemd}/bin/systemd-inhibit"
-              "--what=sleep:shutdown"
-              "--mode=block"
-              "--who=restic"
-              "--why=Restic backup ${name}"
-              "${pkgs.systemd}/bin/systemd-notify"
-              "--ready"
-              "--exec"
-              ";"
-              "--"
-              "${pkgs.coreutils}/bin/sleep"
-              "infinity"
-            ];
+            ExecStart = pkgs.writeShellScript "restic-inhibit-${name}" ''
+              # systemd-inhibit clears NOTIFY_SOCKET before starting its child.
+              notify_socket="''${NOTIFY_SOCKET:?NOTIFY_SOCKET is not set}"
+              exec ${pkgs.systemd}/bin/systemd-inhibit \
+                --what=sleep:shutdown --mode=block --who=restic \
+                ${lib.escapeShellArg "--why=Restic backup ${name}"} \
+                ${pkgs.coreutils}/bin/env "NOTIFY_SOCKET=$notify_socket" \
+                ${pkgs.systemd}/bin/systemd-notify --ready --exec \; -- \
+                ${pkgs.coreutils}/bin/sleep infinity
+            '';
           };
         };
       })

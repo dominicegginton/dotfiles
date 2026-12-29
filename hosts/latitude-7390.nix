@@ -82,8 +82,8 @@
     thermald.enable = true; # Intel thermal management daemon
     # Enable Rex terminal multiplexer login server with Tailscale Serve integration
     rex.loginServer = {
-        enable = true;
-        tailscaleServe.enable = true;
+      enable = true;
+      tailscaleServe.enable = true;
     };
   };
 

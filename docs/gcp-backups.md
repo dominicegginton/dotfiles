@@ -10,6 +10,7 @@ Backups are defined declaratively within each service module (e.g., `modules/ser
 
 - **Singleton Assertions**: To prevent concurrent state writes or out-of-sync backups from multiple hosts to the same GCS bucket, service modules with backup configurations implement a static assertion ensuring that the service is configured as a singleton across all defined `nixosConfigurations`. The build will fail if more than one host has the service enabled simultaneously.
 - **Automated Backup Timers**: Systemd timers (`restic-backups-<service-name>.timer`) start systemd backup jobs (`restic-backups-<service-name>.service`).
+- **Inhibitors**: Each backup requires `restic-inhibit-<service-name>.service`, which blocks sleep and shutdown until the backup and its cleanup have finished. If it cannot acquire an inhibitor, the backup does not start.
 - **NixOS Generated Wrappers**: NixOS automatically builds wrapper binaries named `restic-<service-name>` on `$PATH` (`restic-silverbullet`, `restic-immich`, `restic-frigate`). These wrappers automatically export all required repository credentials (`RESTIC_REPOSITORY`, `RESTIC_PASSWORD_FILE`, `GOOGLE_APPLICATION_CREDENTIALS`, and `RESTIC_CACHE_DIR`).
 - **Authentication**: Service Account JSON keys decrypted via `sops-nix` (`/run/secrets/services/<service-name>/gcs-backup-key`).
 - **Pruning**: Automatic retention pruning (`keep-daily: 7`, `keep-weekly: 4`, `keep-monthly: 12`) runs `restic forget --prune` after every backup.
@@ -50,6 +51,12 @@ run0 systemctl start restic-backups-<service-name>.service
 
 ```bash
 journalctl -u restic-backups-<service-name>.service -f
+```
+
+If a backup fails to start, also inspect its inhibitor:
+
+```bash
+journalctl -u restic-inhibit-<service-name>.service
 ```
 
 ---

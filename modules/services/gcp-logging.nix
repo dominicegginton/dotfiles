@@ -125,7 +125,7 @@ in
               source = ''
                 .hostname = "${config.networking.hostName}"
 
-                msg = to_string(.MESSAGE) ?? ""
+                msg = to_string(.message) ?? ""
 
                 # Filter out harmless D-Bus duplicate service activation notices
                 if starts_with(msg, "Ignoring duplicate name") {

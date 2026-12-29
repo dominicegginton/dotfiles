@@ -87,7 +87,8 @@
 
     # Jovian-NixOS for Steam Deck and handheld gaming hardware support
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
+      # Keep Jovian compatible with the locked NixOS 26.11 input.
+      url = "github:Jovian-Experiments/Jovian-NixOS/57773e5c9efe27d298d732a2a061a380a5194090";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
